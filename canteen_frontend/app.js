@@ -2209,11 +2209,11 @@
             const action = (label, name, className = 'link-btn') => h('button', {
                 type: 'button', class: className, 'data-action': name, 'data-id': Number(comment.id)
             }, label);
-            const vote = (value, label, emoji, count) => h('button', {
+            const vote = (value, icon, label, count) => h('button', {
                 type: 'button', class: 'btn btn-ghost btn-sm', 'data-action': 'review-vote',
                 'data-id': Number(comment.id), 'data-vote': value, 'aria-pressed': String(comment.my_vote === value),
                 'aria-label': label, title: label
-            }, [emoji + ' ', h('span', formatNumber(count))]);
+            }, [h('span', {'aria-hidden': 'true'}, icon), h('span', {class: 'review-vote-count'}, formatNumber(count))]);
             return h('article', {key: comment.id, class: 'comment-item', 'data-review-id': Number(comment.id)}, [
                 h(comment.author_id ? 'button' : 'div', {
                     ...profile, class: 'comment-avatar',
@@ -2234,7 +2234,7 @@
                     renderReviewPhotos(comment),
                     h('div', {class: 'comment-actions'}, [
                         Number.isInteger(comment.my_vote) ? h('div', {class: 'review-votes', role: 'group', 'aria-label': '评价投票'}, [
-                            vote(1, '点赞', '👍', comment.likes), vote(-1, '踩', '👎', comment.dislikes)
+                            vote(1, '👍', '有帮助', comment.likes), vote(-1, '👎', '无帮助', comment.dislikes)
                         ]) : null,
                         state.isAdmin && reviewLabels ? reviewLabelSelect(comment, reviewLabels) : null,
                         state.isAdmin ? action('删除评价', 'admin-delete-rating', 'btn btn-danger btn-sm') : null,
@@ -3511,7 +3511,7 @@
             for (const item of buttons) {
                 const like = item.dataset.vote === '1';
                 item.setAttribute('aria-pressed', String(result.my_vote === Number(item.dataset.vote)));
-                $('span', item).textContent = formatNumber(like ? result.likes : result.dislikes);
+                $('.review-vote-count', item).textContent = formatNumber(like ? result.likes : result.dislikes);
             }
         } catch (error) {
             toast(error.message, 'error');

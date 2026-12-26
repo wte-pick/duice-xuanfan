@@ -36,8 +36,6 @@
                     h("div", {class: "hero-actions"}, [
                         h("button", {type: "button", class: "btn btn-light", id: "random-food-button", "data-action": "random-food", "aria-controls": "random-food-result"}, "随机推荐"),
                         h("button", {type: "button", class: "btn btn-light", "data-action": "open-rating"}, "写一条评价"),
-                        h("button", {type: "button", class: "btn btn-ghost-light btn-sm", "data-action": "feedback-issue"}, "问题反馈"),
-                        h("button", {type: "button", class: "btn btn-ghost-light btn-sm", "data-action": "feedback-stall"}, "推荐档口"),
                         h("button", {type: "button", class: "btn btn-ghost-light", "data-action": "scroll-grid"}, [
                             "浏览档口 ",
                             h("span", {"aria-hidden": "true"}, "→")
@@ -112,7 +110,17 @@
                             " "
                         ])
                     ]),
-                    h("div", {class: "directory", id: "canteen-grid"})
+                    h("div", {class: "directory", id: "canteen-grid"}),
+                    h("div", {class: "directory-feedback-bar"}, [
+                        h("div", {class: "directory-feedback-copy"}, [
+                            h("strong", "发现信息有误，或想推荐新档口？"),
+                            h("span", "你的反馈会提交给管理员审核处理。")
+                        ]),
+                        h("div", {class: "directory-feedback-actions"}, [
+                            h("button", {type: "button", class: "btn btn-soft btn-sm", "data-action": "feedback-stall"}, "推荐档口"),
+                            h("button", {type: "button", class: "btn btn-ghost btn-sm", "data-action": "feedback-issue"}, "问题反馈")
+                        ])
+                    ])
                 ])
             ])
         ]);

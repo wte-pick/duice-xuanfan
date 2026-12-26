@@ -19,7 +19,7 @@
                 return () => [
                     h('div', {class: 'review-filters'}, [
                         h('label', ['排序 ', select('detail-review-sort', sort, [
-                            ['newest', '最新'], ['oldest', '最早'], ['hot', '热度（赞 − 踩）']
+                            ['newest', '最新'], ['oldest', '最早'], ['hot', '热度（有帮助 − 无帮助）']
                         ])]),
                         h('label', ['标签 ', select('detail-review-filter', filter, [
                             ['all', '全部'], ['untagged', '无标签'],
